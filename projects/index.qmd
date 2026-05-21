@@ -1,0 +1,15 @@
+---
+title: "Projects"
+page-layout: full
+listing:
+  contents: 
+    - "*/"
+    - "*/*.ipynb"
+  type: grid
+  filter-ui: true
+  sort-ui: true
+  categories: true
+  grid-columns: 3
+---
+
+Welcome to my projects portfolio. Here you will find a collection of my work across various domains including Machine Learning, Deep Learning, MLOps, Data Engineering, and Computer Vision. Use the filters to explore specific topics.

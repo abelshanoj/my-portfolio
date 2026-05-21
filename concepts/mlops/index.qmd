@@ -1,0 +1,11 @@
+---
+title: "MLOps Concepts"
+listing:
+  contents: "*.ipynb"
+  type: grid
+  categories: false
+---
+
+Guides and tutorials on operationalizing machine learning models and managing the ML lifecycle.
+
+[← Back to all concepts](../index.qmd)

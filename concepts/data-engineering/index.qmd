@@ -1,0 +1,11 @@
+---
+title: "Data Engineering Concepts"
+listing:
+  contents: "*.ipynb"
+  type: grid
+  categories: false
+---
+
+Core concepts in distributed systems, data processing frameworks, and building scalable data pipelines.
+
+[← Back to all concepts](../index.qmd)

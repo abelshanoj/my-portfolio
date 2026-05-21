@@ -1,0 +1,11 @@
+---
+title: "MLOps Projects"
+listing:
+  contents: "*.ipynb"
+  type: grid
+  categories: false
+---
+
+Implementations of machine learning operations, including model tracking, deployment, and lifecycle management.
+
+[← Back to all projects](../index.qmd)

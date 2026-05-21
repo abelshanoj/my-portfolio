@@ -1,0 +1,11 @@
+---
+title: "Computer Vision Projects"
+listing:
+  contents: "*.ipynb"
+  type: grid
+  categories: false
+---
+
+Applications of computer vision techniques, including object detection, image segmentation, and facial recognition.
+
+[← Back to all projects](../index.qmd)

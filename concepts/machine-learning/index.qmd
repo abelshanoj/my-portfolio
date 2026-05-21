@@ -1,0 +1,11 @@
+---
+title: "Machine Learning Concepts"
+listing:
+  contents: "*.ipynb"
+  type: grid
+  categories: false
+---
+
+Fundamental machine learning algorithms, statistical methods, and core ML concepts broken down.
+
+[← Back to all concepts](../index.qmd)

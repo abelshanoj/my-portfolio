@@ -1,0 +1,11 @@
+---
+title: "Machine Learning Projects"
+listing:
+  contents: "*.ipynb"
+  type: grid
+  categories: false
+---
+
+Projects focusing on classical machine learning algorithms, predictive modeling, and data analysis.
+
+[← Back to all projects](../index.qmd)

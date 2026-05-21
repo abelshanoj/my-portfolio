@@ -1,0 +1,11 @@
+---
+title: "Data Engineering Projects"
+listing:
+  contents: "*.ipynb"
+  type: grid
+  categories: false
+---
+
+Projects demonstrating robust data pipelines, ETL processes, and scalable data infrastructure.
+
+[← Back to all projects](../index.qmd)

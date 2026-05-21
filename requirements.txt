@@ -1,0 +1,14 @@
+jupyter
+nbformat
+nbclient
+matplotlib
+seaborn
+numpy
+pandas
+scikit-learn
+torch # cpu only note: pip install torch --index-url https://download.pytorch.org/whl/cpu
+transformers
+mlflow
+fastapi
+plotly
+    

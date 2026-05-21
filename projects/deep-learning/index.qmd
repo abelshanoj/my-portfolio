@@ -1,0 +1,11 @@
+---
+title: "Deep Learning Projects"
+listing:
+  contents: "*.ipynb"
+  type: grid
+  categories: false
+---
+
+Explorations into neural networks, deep learning architectures, and their applications.
+
+[← Back to all projects](../index.qmd)

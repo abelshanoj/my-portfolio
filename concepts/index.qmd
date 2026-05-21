@@ -1,0 +1,15 @@
+---
+title: "Concepts"
+page-layout: full
+listing:
+  contents: 
+    - "*/"
+    - "*/*.ipynb"
+  type: grid
+  filter-ui: true
+  sort-ui: true
+  categories: true
+  grid-columns: 3
+---
+
+Welcome to the concepts section. I created this space to document my learnings, explain complex topics in simple terms, and provide from-scratch implementations of fundamental algorithms in AI and Data Engineering.

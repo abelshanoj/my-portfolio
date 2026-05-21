@@ -1,0 +1,11 @@
+---
+title: "Deep Learning Concepts"
+listing:
+  contents: "*.ipynb"
+  type: grid
+  categories: false
+---
+
+In-depth explanations of neural network architectures, training methodologies, and deep learning principles.
+
+[← Back to all concepts](../index.qmd)

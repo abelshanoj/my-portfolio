@@ -1,0 +1,92 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Portfolio"
+  favicon: assets/images/favicon.ico
+  navbar:
+    background: primary
+    left:
+      - text: "Home"
+        file: index.qmd
+      - text: "About"
+        file: about.qmd
+      - text: "Projects"
+        menu:
+          - text: "Machine Learning"
+            file: projects/machine-learning/index.qmd
+          - text: "Deep Learning"
+            file: projects/deep-learning/index.qmd
+          - text: "MLOps"
+            file: projects/mlops/index.qmd
+          - text: "Data Engineering"
+            file: projects/data-engineering/index.qmd
+          - text: "Computer Vision"
+            file: projects/computer-vision/index.qmd
+      - text: "Concepts"
+        menu:
+          - text: "Machine Learning"
+            file: concepts/machine-learning/index.qmd
+          - text: "Deep Learning"
+            file: concepts/deep-learning/index.qmd
+          - text: "MLOps"
+            file: concepts/mlops/index.qmd
+          - text: "Data Engineering"
+            file: concepts/data-engineering/index.qmd
+  sidebar:
+    - id: projects
+      contents:
+        - section: "Projects"
+          href: projects/index.qmd
+          contents:
+            - section: "Machine Learning"
+              href: projects/machine-learning/index.qmd
+            - section: "Deep Learning"
+              href: projects/deep-learning/index.qmd
+            - section: "MLOps"
+              href: projects/mlops/index.qmd
+            - section: "Data Engineering"
+              href: projects/data-engineering/index.qmd
+            - section: "Computer Vision"
+              href: projects/computer-vision/index.qmd
+    - id: concepts
+      contents:
+        - section: "Concepts"
+          href: concepts/index.qmd
+          contents:
+            - section: "Machine Learning"
+              href: concepts/machine-learning/index.qmd
+            - section: "Deep Learning"
+              href: concepts/deep-learning/index.qmd
+            - section: "MLOps"
+              href: concepts/mlops/index.qmd
+            - section: "Data Engineering"
+              href: concepts/data-engineering/index.qmd
+  page-footer:
+    right: 
+      - icon: github
+        href: https://github.com/abelshanoj
+      - icon: linkedin
+        href: https://www.linkedin.com/in/abel-shanoj-2a2808239/
+  search: true
+  open-graph: true
+  twitter-card: true
+
+format:
+  html:
+    page-layout: full
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-depth: 3
+    code-fold: true
+    code-copy: true
+    code-tools: true
+    include-in-header: 
+      text: |
+        <script data-goatcounter="https://placeholder.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+execute:
+  freeze: auto
+  enabled: false

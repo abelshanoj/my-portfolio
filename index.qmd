@@ -1,0 +1,75 @@
+---
+title: "My Portfolio"
+page-layout: full
+---
+
+::: {.hero}
+# Hi, I'm Abel Shanoj
+<p class="hero-subtitle">Software Engineer | Machine Learning | Data Engineering</p>
+
+<a href="/projects/index.qmd" class="btn">View Projects</a>
+<a href="/concepts/index.qmd" class="btn btn-primary">Read Concepts</a>
+:::
+
+## Featured Projects
+
+```{=html}
+<div class="quarto-grid">
+  <div class="quarto-grid-item card">
+    <div class="card-body" style="padding: 1.5rem;">
+      <span class="badge">Machine Learning</span>
+      <h3 style="margin-top: 1rem;">Sentiment Analysis Engine</h3>
+      <p>A robust pipeline for analyzing text sentiment using modern NLP techniques.</p>
+      <a href="/projects/machine-learning/sentiment-analysis.html" class="btn" style="font-size: 0.9rem; padding: 0.5rem 1rem;">Read More</a>
+    </div>
+  </div>
+  <div class="quarto-grid-item card">
+    <div class="card-body" style="padding: 1.5rem;">
+      <span class="badge">Deep Learning</span>
+      <h3 style="margin-top: 1rem;">Image Classifier</h3>
+      <p>High-accuracy image classification model built with PyTorch.</p>
+      <a href="/projects/deep-learning/image-classifier.html" class="btn" style="font-size: 0.9rem; padding: 0.5rem 1rem;">Read More</a>
+    </div>
+  </div>
+  <div class="quarto-grid-item card">
+    <div class="card-body" style="padding: 1.5rem;">
+      <span class="badge">Data Engineering</span>
+      <h3 style="margin-top: 1rem;">Scalable ETL Pipeline</h3>
+      <p>End-to-end data processing pipeline for high-volume data streams.</p>
+      <a href="/projects/data-engineering/etl-pipeline.html" class="btn" style="font-size: 0.9rem; padding: 0.5rem 1rem;">Read More</a>
+    </div>
+  </div>
+</div>
+```
+
+## Featured Concepts
+
+```{=html}
+<div class="quarto-grid">
+  <div class="quarto-grid-item card">
+    <div class="card-body" style="padding: 1.5rem;">
+      <span class="badge">Deep Learning</span>
+      <h3 style="margin-top: 1rem;">Transformers Explained</h3>
+      <p>A deep dive into the architecture that revolutionized NLP.</p>
+      <a href="/concepts/deep-learning/transformers.html" class="btn" style="font-size: 0.9rem; padding: 0.5rem 1rem;">Read More</a>
+    </div>
+  </div>
+  <div class="quarto-grid-item card">
+    <div class="card-body" style="padding: 1.5rem;">
+      <span class="badge">Machine Learning</span>
+      <h3 style="margin-top: 1rem;">Backpropagation</h3>
+      <p>Understanding the math behind neural network training.</p>
+      <a href="/concepts/machine-learning/backpropagation.html" class="btn" style="font-size: 0.9rem; padding: 0.5rem 1rem;">Read More</a>
+    </div>
+  </div>
+  <div class="quarto-grid-item card">
+    <div class="card-body" style="padding: 1.5rem;">
+      <span class="badge">MLOps</span>
+      <h3 style="margin-top: 1rem;">MLflow Tracking</h3>
+      <p>Best practices for tracking machine learning experiments.</p>
+      <a href="/concepts/mlops/mlflow-tracking.html" class="btn" style="font-size: 0.9rem; padding: 0.5rem 1rem;">Read More</a>
+    </div>
+  </div>
+</div>
+```
+
