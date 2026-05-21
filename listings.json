@@ -1,0 +1,86 @@
+[
+  {
+    "listing": "/concepts/machine-learning/index.html",
+    "items": [
+      "/concepts/machine-learning/backpropagation.html"
+    ]
+  },
+  {
+    "listing": "/concepts/index.html",
+    "items": [
+      "/concepts/data-engineering/apache-airflow.html",
+      "/concepts/machine-learning/backpropagation.html",
+      "/concepts/data-engineering/index.html",
+      "/concepts/deep-learning/index.html",
+      "/concepts/deep-learning/lstm.html",
+      "/concepts/mlops/index.html",
+      "/concepts/mlops/mlflow-tracking.html",
+      "/concepts/machine-learning/index.html",
+      "/concepts/deep-learning/transformers.html"
+    ]
+  },
+  {
+    "listing": "/concepts/data-engineering/index.html",
+    "items": [
+      "/concepts/data-engineering/apache-airflow.html"
+    ]
+  },
+  {
+    "listing": "/projects/index.html",
+    "items": [
+      "/projects/computer-vision/index.html",
+      "/projects/data-engineering/index.html",
+      "/projects/deep-learning/index.html",
+      "/projects/mlops/ml-pipeline.html",
+      "/projects/deep-learning/image-classifier.html",
+      "/projects/mlops/index.html",
+      "/projects/machine-learning/index.html",
+      "/projects/computer-vision/object-detection.html",
+      "/projects/data-engineering/etl-pipeline.html",
+      "/projects/machine-learning/sentiment-analysis.html"
+    ]
+  },
+  {
+    "listing": "/projects/data-engineering/index.html",
+    "items": [
+      "/projects/data-engineering/etl-pipeline.html"
+    ]
+  },
+  {
+    "listing": "/projects/computer-vision/index.html",
+    "items": [
+      "/projects/computer-vision/object-detection.html"
+    ]
+  },
+  {
+    "listing": "/projects/mlops/index.html",
+    "items": [
+      "/projects/mlops/ml-pipeline.html"
+    ]
+  },
+  {
+    "listing": "/projects/deep-learning/index.html",
+    "items": [
+      "/projects/deep-learning/image-classifier.html"
+    ]
+  },
+  {
+    "listing": "/projects/machine-learning/index.html",
+    "items": [
+      "/projects/machine-learning/sentiment-analysis.html"
+    ]
+  },
+  {
+    "listing": "/concepts/mlops/index.html",
+    "items": [
+      "/concepts/mlops/mlflow-tracking.html"
+    ]
+  },
+  {
+    "listing": "/concepts/deep-learning/index.html",
+    "items": [
+      "/concepts/deep-learning/lstm.html",
+      "/concepts/deep-learning/transformers.html"
+    ]
+  }
+]

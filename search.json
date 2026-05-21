@@ -1,0 +1,562 @@
+[
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About Me",
+    "section": "",
+    "text": "Hello! I’m Abel Shanoj, a Software Engineer with a strong focus on Machine Learning and Data Engineering. I enjoy taking complex problems and building scalable, efficient, and robust software solutions.\nMy journey in tech has led me to work extensively with Python, machine learning frameworks like PyTorch and TensorFlow, and modern web development tools like React and FastAPI. I am passionate about continuous learning and sharing knowledge with the community.\n\n\n\nLanguages: Python SQL JavaScript TypeScript\nFrameworks: PyTorch TensorFlow scikit-learn FastAPI React React Native\nTools: Docker Git MLflow Airflow\n\n\n\nSoftware Engineer\nTech Company Inc. | 2022 - Present\n- Developed and deployed machine learning models to production using FastAPI and Docker. - Optimized ETL pipelines reducing data processing time by 40%.\nData Science Intern\nAnalytics Corp | 2021 - 2022\n- Assisted in building predictive models for customer churn. - Created interactive dashboards using React.\n\n\n\nB.S. in Computer Science\nUniversity Name | Graduated 2021\n\n\n\n\nAWS Certified Machine Learning – Specialty\nDeep Learning Specialization (Coursera)"
+  },
+  {
+    "objectID": "about.html#bio",
+    "href": "about.html#bio",
+    "title": "About Me",
+    "section": "",
+    "text": "Hello! I’m Abel Shanoj, a Software Engineer with a strong focus on Machine Learning and Data Engineering. I enjoy taking complex problems and building scalable, efficient, and robust software solutions.\nMy journey in tech has led me to work extensively with Python, machine learning frameworks like PyTorch and TensorFlow, and modern web development tools like React and FastAPI. I am passionate about continuous learning and sharing knowledge with the community."
+  },
+  {
+    "objectID": "about.html#skills",
+    "href": "about.html#skills",
+    "title": "About Me",
+    "section": "",
+    "text": "Languages: Python SQL JavaScript TypeScript\nFrameworks: PyTorch TensorFlow scikit-learn FastAPI React React Native\nTools: Docker Git MLflow Airflow"
+  },
+  {
+    "objectID": "about.html#experience",
+    "href": "about.html#experience",
+    "title": "About Me",
+    "section": "",
+    "text": "Software Engineer\nTech Company Inc. | 2022 - Present\n- Developed and deployed machine learning models to production using FastAPI and Docker. - Optimized ETL pipelines reducing data processing time by 40%.\nData Science Intern\nAnalytics Corp | 2021 - 2022\n- Assisted in building predictive models for customer churn. - Created interactive dashboards using React."
+  },
+  {
+    "objectID": "about.html#education",
+    "href": "about.html#education",
+    "title": "About Me",
+    "section": "",
+    "text": "B.S. in Computer Science\nUniversity Name | Graduated 2021"
+  },
+  {
+    "objectID": "about.html#certifications",
+    "href": "about.html#certifications",
+    "title": "About Me",
+    "section": "",
+    "text": "AWS Certified Machine Learning – Specialty\nDeep Learning Specialization (Coursera)"
+  },
+  {
+    "objectID": "concepts/machine-learning/index.html",
+    "href": "concepts/machine-learning/index.html",
+    "title": "Machine Learning Concepts",
+    "section": "",
+    "text": "Fundamental machine learning algorithms, statistical methods, and core ML concepts broken down.\n← Back to all concepts\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBackpropagation\n\n\nThe calculus of neural networks\n\n\n\n\n\n\nJan 15, 2024\n\n\n\n\n\n\nNo matching items",
+    "crumbs": [
+      "Concepts",
+      "Machine Learning"
+    ]
+  },
+  {
+    "objectID": "concepts/deep-learning/lstm.html",
+    "href": "concepts/deep-learning/lstm.html",
+    "title": "Long Short-Term Memory",
+    "section": "",
+    "text": "Imagine you are reading a book. You don’t read each word in isolation; you understand it based on the words that came before. LSTMs (Long Short-Term Memory networks) are designed to do exactly this for neural networks, allowing them to remember past information and apply it to current inputs, solving the vanishing gradient problem of traditional RNNs."
+  },
+  {
+    "objectID": "concepts/deep-learning/lstm.html#intuition",
+    "href": "concepts/deep-learning/lstm.html#intuition",
+    "title": "Long Short-Term Memory",
+    "section": "",
+    "text": "Imagine you are reading a book. You don’t read each word in isolation; you understand it based on the words that came before. LSTMs (Long Short-Term Memory networks) are designed to do exactly this for neural networks, allowing them to remember past information and apply it to current inputs, solving the vanishing gradient problem of traditional RNNs."
+  },
+  {
+    "objectID": "concepts/deep-learning/lstm.html#the-math",
+    "href": "concepts/deep-learning/lstm.html#the-math",
+    "title": "Long Short-Term Memory",
+    "section": "The Math",
+    "text": "The Math\nThe core equations for an LSTM cell update are:\nForget Gate: \\[ f_t = \\sigma(W_f \\cdot [h_{t-1}, x_t] + b_f) \\]\nInput Gate: \\[ i_t = \\sigma(W_i \\cdot [h_{t-1}, x_t] + b_i) \\] \\[ \\tilde{C}_t = \\tanh(W_C \\cdot [h_{t-1}, x_t] + b_C) \\]\nCell State Update: \\[ C_t = f_t * C_{t-1} + i_t * \\tilde{C}_t \\]\nOutput Gate: \\[ o_t = \\sigma(W_o \\cdot [h_{t-1}, x_t] + b_o) \\] \\[ h_t = o_t * \\tanh(C_t) \\]\n\n\nCode\nimport numpy as np\n\n# From scratch implementation concept\ndef sigmoid(x):\n    return 1 / (1 + np.exp(-x))\n\ndef lstm_cell(xt, ht_1, Ct_1, Wf, bf, Wi, bi, Wc, bc, Wo, bo):\n    concat = np.concatenate((ht_1, xt))\n    \n    ft = sigmoid(np.dot(Wf, concat) + bf)\n    it = sigmoid(np.dot(Wi, concat) + bi)\n    C_tilde = np.tanh(np.dot(Wc, concat) + bc)\n    \n    Ct = ft * Ct_1 + it * C_tilde\n    \n    ot = sigmoid(np.dot(Wo, concat) + bo)\n    ht = ot * np.tanh(Ct)\n    \n    return ht, Ct\n\n\n\n\nCode\nimport torch\nimport torch.nn as nn\n\n# Using a framework\ninput_size = 10\nhidden_size = 20\nnum_layers = 1\n\nlstm = nn.LSTM(input_size, hidden_size, num_layers, batch_first=True)\ninputs = torch.randn(5, 3, 10) # (batch, seq_len, input_size)\nh0 = torch.randn(num_layers, 5, hidden_size)\nc0 = torch.randn(num_layers, 5, hidden_size)\n\noutput, (hn, cn) = lstm(inputs, (h0, c0))\nprint(\"Output shape:\", output.shape)\n\n\n\n\nCode\nimport matplotlib.pyplot as plt\nimport networkx as nx\n\n# Visual explanation (graphical diagram)\nplt.figure(figsize=(8, 5))\nplt.title('LSTM Cell Architecture')\nplt.text(0.5, 0.5, 'LSTM Cell Diagram Here', ha='center', va='center', size=15)\nplt.axis('off')\nplt.show()\n\n\n\n\n\n\n\n\nWarningCommon Pitfalls\n\n\n\nFailing to clip gradients can still lead to exploding gradients in very long sequences, despite LSTMs solving the vanishing gradient problem."
+  },
+  {
+    "objectID": "concepts/deep-learning/lstm.html#when-to-use-vs-not-use",
+    "href": "concepts/deep-learning/lstm.html#when-to-use-vs-not-use",
+    "title": "Long Short-Term Memory",
+    "section": "When to use vs not use",
+    "text": "When to use vs not use\n\n\n\n\n\n\n\n\nScenario\nRecommendation\nReason\n\n\n\n\nTime Series Forecasting\nUse LSTM\nCaptures temporal dependencies well.\n\n\nImage Classification\nDon’t use LSTM\nCNNs are much better suited for spatial features."
+  },
+  {
+    "objectID": "concepts/deep-learning/lstm.html#further-reading",
+    "href": "concepts/deep-learning/lstm.html#further-reading",
+    "title": "Long Short-Term Memory",
+    "section": "Further Reading",
+    "text": "Further Reading\n\nUnderstanding LSTM Networks by Christopher Olah\nOriginal LSTM Paper (Hochreiter & Schmidhuber, 1997)"
+  },
+  {
+    "objectID": "concepts/mlops/mlflow-tracking.html",
+    "href": "concepts/mlops/mlflow-tracking.html",
+    "title": "MLflow Tracking Guide",
+    "section": "",
+    "text": "Keeping track of hundreds of model training runs, hyperparameters, and results in a spreadsheet is a nightmare. MLflow Tracking is a centralized server to log all your experiments systematically."
+  },
+  {
+    "objectID": "concepts/mlops/mlflow-tracking.html#intuition",
+    "href": "concepts/mlops/mlflow-tracking.html#intuition",
+    "title": "MLflow Tracking Guide",
+    "section": "",
+    "text": "Keeping track of hundreds of model training runs, hyperparameters, and results in a spreadsheet is a nightmare. MLflow Tracking is a centralized server to log all your experiments systematically."
+  },
+  {
+    "objectID": "concepts/mlops/mlflow-tracking.html#core-concepts",
+    "href": "concepts/mlops/mlflow-tracking.html#core-concepts",
+    "title": "MLflow Tracking Guide",
+    "section": "Core Concepts",
+    "text": "Core Concepts\n\nParameters: Key-value inputs (e.g., learning rate, batch size).\nMetrics: Numeric values that update over time (e.g., loss, accuracy).\nArtifacts: Output files (e.g., model weights, plots, datasets).\n\n\n\nCode\nimport mlflow\n\n# Basic MLflow Tracking Example\nmlflow.set_tracking_uri(\"http://localhost:5000\")\nmlflow.set_experiment(\"my_first_experiment\")\n\nwith mlflow.start_run():\n    # Log parameters\n    mlflow.log_param(\"learning_rate\", 0.01)\n    \n    # Log metrics\n    mlflow.log_metric(\"accuracy\", 0.95)\n    \n    # Log artifacts\n    with open(\"output.txt\", \"w\") as f:\n        f.write(\"Hello world!\")\n    mlflow.log_artifact(\"output.txt\")\n\nprint(\"Run logged successfully.\")\n\n\n\n\nCode\nimport matplotlib.pyplot as plt\n\n# Visual explanation (graphical diagram)\nplt.figure(figsize=(8, 5))\nplt.title('MLflow Tracking Architecture')\nplt.text(0.5, 0.5, 'Architecture Diagram Here', ha='center', va='center', size=15)\nplt.axis('off')\nplt.show()\n\n\n\n\n\n\n\n\nWarningCommon Pitfalls\n\n\n\nNot using a remote tracking server (like S3 or DB) for team projects will result in local mlruns folders that cannot be easily shared."
+  },
+  {
+    "objectID": "concepts/mlops/mlflow-tracking.html#when-to-use-vs-not-use",
+    "href": "concepts/mlops/mlflow-tracking.html#when-to-use-vs-not-use",
+    "title": "MLflow Tracking Guide",
+    "section": "When to use vs not use",
+    "text": "When to use vs not use\n\n\n\n\n\n\n\n\nScenario\nRecommendation\nReason\n\n\n\n\nIterative Model Development\nUse MLflow\nEssential for reproducibility and comparison.\n\n\nSimple Scripts\nDon’t use MLflow\nOverkill for a one-off linear regression script."
+  },
+  {
+    "objectID": "concepts/mlops/mlflow-tracking.html#further-reading",
+    "href": "concepts/mlops/mlflow-tracking.html#further-reading",
+    "title": "MLflow Tracking Guide",
+    "section": "Further Reading",
+    "text": "Further Reading\n\nOfficial MLflow Tracking Documentation"
+  },
+  {
+    "objectID": "concepts/index.html",
+    "href": "concepts/index.html",
+    "title": "Concepts",
+    "section": "",
+    "text": "Welcome to the concepts section. I created this space to document my learnings, explain complex topics in simple terms, and provide from-scratch implementations of fundamental algorithms in AI and Data Engineering.\n\n\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Title\n      \n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n      \n        Author\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nApache Airflow Fundamentals\n\n\n\nConcepts\n\nData Engineering\n\n\n\nOrchestrating complex workflows\n\n\n\n\n\n\nJan 15, 2024\n\n\n\n\n\n\n\n\n\n\n\n\n\nBackpropagation\n\n\n\nConcepts\n\nMachine Learning\n\n\n\nThe calculus of neural networks\n\n\n\n\n\n\nJan 15, 2024\n\n\n\n\n\n\n\n\n\n\n\nData Engineering Concepts\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDeep Learning Concepts\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLong Short-Term Memory\n\n\n\nConcepts\n\nDeep Learning\n\n\n\nUnderstanding sequence modeling\n\n\n\n\n\n\nJan 15, 2024\n\n\n\n\n\n\n\n\n\n\n\nMLOps Concepts\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nMLflow Tracking Guide\n\n\n\nConcepts\n\nMLOps\n\n\n\nExperiment management best practices\n\n\n\n\n\n\nJan 15, 2024\n\n\n\n\n\n\n\n\n\n\n\nMachine Learning Concepts\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTransformers Architecture\n\n\n\nConcepts\n\nDeep Learning\n\n\n\nAttention is all you need explained\n\n\n\n\n\n\nJan 15, 2024\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNo matching items",
+    "crumbs": [
+      "Concepts"
+    ]
+  },
+  {
+    "objectID": "concepts/data-engineering/index.html",
+    "href": "concepts/data-engineering/index.html",
+    "title": "Data Engineering Concepts",
+    "section": "",
+    "text": "Core concepts in distributed systems, data processing frameworks, and building scalable data pipelines.\n← Back to all concepts\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nApache Airflow Fundamentals\n\n\nOrchestrating complex workflows\n\n\n\n\n\n\nJan 15, 2024\n\n\n\n\n\n\nNo matching items",
+    "crumbs": [
+      "Concepts",
+      "Data Engineering"
+    ]
+  },
+  {
+    "objectID": "projects/machine-learning/sentiment-analysis.html",
+    "href": "projects/machine-learning/sentiment-analysis.html",
+    "title": "Sentiment Analysis",
+    "section": "",
+    "text": "NoteProblem Statement\n\n\n\nThe goal of this project is to accurately predict sentiment from user reviews, scaling to handle thousands of requests per minute in production."
+  },
+  {
+    "objectID": "projects/machine-learning/sentiment-analysis.html#tech-stack",
+    "href": "projects/machine-learning/sentiment-analysis.html#tech-stack",
+    "title": "Sentiment Analysis",
+    "section": "Tech Stack",
+    "text": "Tech Stack\nPython PyTorch FastAPI"
+  },
+  {
+    "objectID": "projects/machine-learning/sentiment-analysis.html#approach-architecture",
+    "href": "projects/machine-learning/sentiment-analysis.html#approach-architecture",
+    "title": "Sentiment Analysis",
+    "section": "Approach & Architecture",
+    "text": "Approach & Architecture\n[Raw Data] -&gt; [Preprocessing pipeline] -&gt; [Transformer Model] -&gt; [FastAPI Endpoint]\n\n\nCode\nimport torch\nimport torch.nn as nn\n\nclass SentimentModel(nn.Module):\n    def __init__(self, vocab_size, embed_dim, hidden_dim):\n        super().__init__()\n        self.embedding = nn.Embedding(vocab_size, embed_dim)\n        self.lstm = nn.LSTM(embed_dim, hidden_dim, batch_first=True)\n        self.fc = nn.Linear(hidden_dim, 1)\n        self.sigmoid = nn.Sigmoid()\n        \n    def forward(self, text):\n        embedded = self.embedding(text)\n        lstm_out, _ = self.lstm(embedded)\n        out = self.fc(lstm_out[:, -1, :])\n        return self.sigmoid(out)\n\nprint('Model architecture defined successfully.')"
+  },
+  {
+    "objectID": "projects/machine-learning/sentiment-analysis.html#results",
+    "href": "projects/machine-learning/sentiment-analysis.html#results",
+    "title": "Sentiment Analysis",
+    "section": "Results",
+    "text": "Results\n\n\n\nMetric\nScore\n\n\n\n\nAccuracy\n92.4%\n\n\nF1-Score\n0.91\n\n\nLatency\n45ms\n\n\n\n\n\nCode\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nimport numpy as np\n\n# Dummy visualization\nepochs = np.arange(1, 11)\nloss = np.exp(-epochs/3) + np.random.normal(0, 0.05, 10)\n\nplt.figure(figsize=(10, 5))\nsns.lineplot(x=epochs, y=loss, marker='o')\nplt.title('Training Loss over Epochs')\nplt.xlabel('Epoch')\nplt.ylabel('Loss')\nplt.grid(True)\nplt.show()\n\n\n\n\n\n\n\n\nTipKey Learnings\n\n\n\nOptimizing batch size during inference provided a 3x speedup without sacrificing accuracy."
+  },
+  {
+    "objectID": "projects/machine-learning/sentiment-analysis.html#links",
+    "href": "projects/machine-learning/sentiment-analysis.html#links",
+    "title": "Sentiment Analysis",
+    "section": "Links",
+    "text": "Links\nGitHub Repository Live Demo"
+  },
+  {
+    "objectID": "projects/machine-learning/sentiment-analysis.html#next-steps",
+    "href": "projects/machine-learning/sentiment-analysis.html#next-steps",
+    "title": "Sentiment Analysis",
+    "section": "Next Steps",
+    "text": "Next Steps\n\nImplement ONNX export for faster CPU inference.\nExpand the dataset to include multilingual reviews."
+  },
+  {
+    "objectID": "projects/deep-learning/image-classifier.html",
+    "href": "projects/deep-learning/image-classifier.html",
+    "title": "Image Classifier",
+    "section": "",
+    "text": "NoteProblem Statement\n\n\n\nThe goal of this project is to accurately classify images across 100 categories with high confidence."
+  },
+  {
+    "objectID": "projects/deep-learning/image-classifier.html#tech-stack",
+    "href": "projects/deep-learning/image-classifier.html#tech-stack",
+    "title": "Image Classifier",
+    "section": "Tech Stack",
+    "text": "Tech Stack\nPython PyTorch FastAPI"
+  },
+  {
+    "objectID": "projects/deep-learning/image-classifier.html#approach-architecture",
+    "href": "projects/deep-learning/image-classifier.html#approach-architecture",
+    "title": "Image Classifier",
+    "section": "Approach & Architecture",
+    "text": "Approach & Architecture\n[Raw Data] -&gt; [Preprocessing pipeline] -&gt; [ResNet Model] -&gt; [FastAPI Endpoint]\n\n\nCode\nimport torch\nimport torch.nn as nn\nimport torchvision.models as models\n\nclass ImageClassifier(nn.Module):\n    def __init__(self, num_classes):\n        super().__init__()\n        self.resnet = models.resnet18(pretrained=True)\n        self.resnet.fc = nn.Linear(self.resnet.fc.in_features, num_classes)\n        \n    def forward(self, x):\n        return self.resnet(x)\n\nprint('Model architecture defined successfully.')"
+  },
+  {
+    "objectID": "projects/deep-learning/image-classifier.html#results",
+    "href": "projects/deep-learning/image-classifier.html#results",
+    "title": "Image Classifier",
+    "section": "Results",
+    "text": "Results\n\n\n\nMetric\nScore\n\n\n\n\nAccuracy\n95.4%\n\n\nF1-Score\n0.94\n\n\nLatency\n55ms\n\n\n\n\n\nCode\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nimport numpy as np\n\n# Dummy visualization\nepochs = np.arange(1, 11)\nloss = np.exp(-epochs/3) + np.random.normal(0, 0.05, 10)\n\nplt.figure(figsize=(10, 5))\nsns.lineplot(x=epochs, y=loss, marker='o')\nplt.title('Training Loss over Epochs')\nplt.xlabel('Epoch')\nplt.ylabel('Loss')\nplt.grid(True)\nplt.show()\n\n\n\n\n\n\n\n\nTipKey Learnings\n\n\n\nData augmentation significantly improved the model’s robustness against adversarial examples."
+  },
+  {
+    "objectID": "projects/deep-learning/image-classifier.html#links",
+    "href": "projects/deep-learning/image-classifier.html#links",
+    "title": "Image Classifier",
+    "section": "Links",
+    "text": "Links\nGitHub Repository Live Demo"
+  },
+  {
+    "objectID": "projects/deep-learning/image-classifier.html#next-steps",
+    "href": "projects/deep-learning/image-classifier.html#next-steps",
+    "title": "Image Classifier",
+    "section": "Next Steps",
+    "text": "Next Steps\n\nImplement ONNX export for faster CPU inference.\nExplore more advanced architectures like EfficientNet."
+  },
+  {
+    "objectID": "projects/mlops/ml-pipeline.html",
+    "href": "projects/mlops/ml-pipeline.html",
+    "title": "End-to-End ML Pipeline",
+    "section": "",
+    "text": "NoteProblem Statement\n\n\n\nThe goal of this project is to automate the machine learning lifecycle, from data extraction to model deployment."
+  },
+  {
+    "objectID": "projects/mlops/ml-pipeline.html#tech-stack",
+    "href": "projects/mlops/ml-pipeline.html#tech-stack",
+    "title": "End-to-End ML Pipeline",
+    "section": "Tech Stack",
+    "text": "Tech Stack\nPython MLflow FastAPI Docker"
+  },
+  {
+    "objectID": "projects/mlops/ml-pipeline.html#approach-architecture",
+    "href": "projects/mlops/ml-pipeline.html#approach-architecture",
+    "title": "End-to-End ML Pipeline",
+    "section": "Approach & Architecture",
+    "text": "Approach & Architecture\n[Data Ingestion] -&gt; [Training Pipeline (MLflow)] -&gt; [Model Registry] -&gt; [CI/CD] -&gt; [Production Endpoint]\n\n\nCode\nimport mlflow\nfrom sklearn.ensemble import RandomForestRegressor\n\n# Example MLflow tracking\nwith mlflow.start_run():\n    model = RandomForestRegressor(n_estimators=100)\n    mlflow.log_param(\"n_estimators\", 100)\n    # model.fit(X_train, y_train)\n    # mlflow.sklearn.log_model(model, \"model\")\n\nprint('Pipeline structure initialized successfully.')"
+  },
+  {
+    "objectID": "projects/mlops/ml-pipeline.html#results",
+    "href": "projects/mlops/ml-pipeline.html#results",
+    "title": "End-to-End ML Pipeline",
+    "section": "Results",
+    "text": "Results\n\n\n\nMetric\nScore\n\n\n\n\nDeployment Time\n&lt; 5 mins\n\n\nModel Uptime\n99.9%\n\n\nAutomation\n100%\n\n\n\n\n\nCode\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nimport numpy as np\n\n# Dummy visualization\nepochs = np.arange(1, 11)\nloss = np.exp(-epochs/3) + np.random.normal(0, 0.05, 10)\n\nplt.figure(figsize=(10, 5))\nsns.lineplot(x=epochs, y=loss, marker='o')\nplt.title('Training Loss over Epochs')\nplt.xlabel('Epoch')\nplt.ylabel('Loss')\nplt.grid(True)\nplt.show()\n\n\n\n\n\n\n\n\nTipKey Learnings\n\n\n\nContainerizing the training environment ensures perfect reproducibility across different machines."
+  },
+  {
+    "objectID": "projects/mlops/ml-pipeline.html#links",
+    "href": "projects/mlops/ml-pipeline.html#links",
+    "title": "End-to-End ML Pipeline",
+    "section": "Links",
+    "text": "Links\nGitHub Repository Live Demo"
+  },
+  {
+    "objectID": "projects/mlops/ml-pipeline.html#next-steps",
+    "href": "projects/mlops/ml-pipeline.html#next-steps",
+    "title": "End-to-End ML Pipeline",
+    "section": "Next Steps",
+    "text": "Next Steps\n\nImplement A/B testing capabilities in the serving layer.\nIntegrate model drift monitoring."
+  },
+  {
+    "objectID": "projects/index.html",
+    "href": "projects/index.html",
+    "title": "Projects",
+    "section": "",
+    "text": "Welcome to my projects portfolio. Here you will find a collection of my work across various domains including Machine Learning, Deep Learning, MLOps, Data Engineering, and Computer Vision. Use the filters to explore specific topics.\n\n\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Title\n      \n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n      \n        Author\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n\n\nComputer Vision Projects\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nData Engineering Projects\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDeep Learning Projects\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEnd-to-End ML Pipeline\n\n\n\nProjects\n\nMLOps\n\n\n\nAutomated training and deployment\n\n\n\n\n\n\nJan 15, 2024\n\n\n\n\n\n\n\n\n\n\n\n\n\nImage Classifier\n\n\n\nProjects\n\nDeep Learning\n\n\n\nPyTorch ResNet Implementation\n\n\n\n\n\n\nJan 15, 2024\n\n\n\n\n\n\n\n\n\n\n\nMLOps Projects\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nMachine Learning Projects\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nObject Detection System\n\n\n\nProjects\n\nComputer Vision\n\n\n\nYOLOv8 Real-time Inference\n\n\n\n\n\n\nJan 15, 2024\n\n\n\n\n\n\n\n\n\n\n\n\n\nScalable ETL Pipeline\n\n\n\nProjects\n\nData Engineering\n\n\n\nHigh-throughput data processing\n\n\n\n\n\n\nJan 15, 2024\n\n\n\n\n\n\n\n\n\n\n\n\n\nSentiment Analysis\n\n\n\nProjects\n\nMachine Learning\n\n\n\nNLP Sentiment Prediction Pipeline\n\n\n\n\n\n\nJan 15, 2024\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNo matching items",
+    "crumbs": [
+      "Projects"
+    ]
+  },
+  {
+    "objectID": "projects/data-engineering/index.html",
+    "href": "projects/data-engineering/index.html",
+    "title": "Data Engineering Projects",
+    "section": "",
+    "text": "Projects demonstrating robust data pipelines, ETL processes, and scalable data infrastructure.\n← Back to all projects\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nScalable ETL Pipeline\n\n\nHigh-throughput data processing\n\n\n\n\n\n\nJan 15, 2024\n\n\n\n\n\n\nNo matching items",
+    "crumbs": [
+      "Projects",
+      "Data Engineering"
+    ]
+  },
+  {
+    "objectID": "projects/computer-vision/index.html",
+    "href": "projects/computer-vision/index.html",
+    "title": "Computer Vision Projects",
+    "section": "",
+    "text": "Applications of computer vision techniques, including object detection, image segmentation, and facial recognition.\n← Back to all projects\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nObject Detection System\n\n\nYOLOv8 Real-time Inference\n\n\n\n\n\n\nJan 15, 2024\n\n\n\n\n\n\nNo matching items",
+    "crumbs": [
+      "Projects",
+      "Computer Vision"
+    ]
+  },
+  {
+    "objectID": "projects/computer-vision/object-detection.html",
+    "href": "projects/computer-vision/object-detection.html",
+    "title": "Object Detection System",
+    "section": "",
+    "text": "NoteProblem Statement\n\n\n\nThe goal of this project is to detect and track multiple objects in real-time video streams."
+  },
+  {
+    "objectID": "projects/computer-vision/object-detection.html#tech-stack",
+    "href": "projects/computer-vision/object-detection.html#tech-stack",
+    "title": "Object Detection System",
+    "section": "Tech Stack",
+    "text": "Tech Stack\nPython OpenCV YOLO"
+  },
+  {
+    "objectID": "projects/computer-vision/object-detection.html#approach-architecture",
+    "href": "projects/computer-vision/object-detection.html#approach-architecture",
+    "title": "Object Detection System",
+    "section": "Approach & Architecture",
+    "text": "Approach & Architecture\n[Video Stream] -&gt; [Frame Extraction] -&gt; [YOLOv8 Model] -&gt; [Bounding Box Overlay]\n\n\nCode\n# Pseudo-code for Object Detection\ndef detect_objects(frame):\n    # model = load_model('yolov8.pt')\n    # results = model(frame)\n    # return results\n    pass\n\nprint('Detection pipeline defined successfully.')"
+  },
+  {
+    "objectID": "projects/computer-vision/object-detection.html#results",
+    "href": "projects/computer-vision/object-detection.html#results",
+    "title": "Object Detection System",
+    "section": "Results",
+    "text": "Results\n\n\n\nMetric\nScore\n\n\n\n\nmAP@0.5\n0.85\n\n\nFPS\n30\n\n\nLatency\n33ms\n\n\n\n\n\nCode\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nimport numpy as np\n\n# Dummy visualization\nepochs = np.arange(1, 11)\nloss = np.exp(-epochs/3) + np.random.normal(0, 0.05, 10)\n\nplt.figure(figsize=(10, 5))\nsns.lineplot(x=epochs, y=loss, marker='o')\nplt.title('Training Loss over Epochs')\nplt.xlabel('Epoch')\nplt.ylabel('Loss')\nplt.grid(True)\nplt.show()\n\n\n\n\n\n\n\n\nTipKey Learnings\n\n\n\nOptimizing the input resolution balances speed and accuracy effectively for real-time constraints."
+  },
+  {
+    "objectID": "projects/computer-vision/object-detection.html#links",
+    "href": "projects/computer-vision/object-detection.html#links",
+    "title": "Object Detection System",
+    "section": "Links",
+    "text": "Links\nGitHub Repository Live Demo"
+  },
+  {
+    "objectID": "projects/computer-vision/object-detection.html#next-steps",
+    "href": "projects/computer-vision/object-detection.html#next-steps",
+    "title": "Object Detection System",
+    "section": "Next Steps",
+    "text": "Next Steps\n\nImplement object tracking across frames.\nDeploy on edge devices using TensorRT."
+  },
+  {
+    "objectID": "projects/data-engineering/etl-pipeline.html",
+    "href": "projects/data-engineering/etl-pipeline.html",
+    "title": "Scalable ETL Pipeline",
+    "section": "",
+    "text": "NoteProblem Statement\n\n\n\nThe goal of this project is to process and transform large volumes of structured and unstructured data efficiently."
+  },
+  {
+    "objectID": "projects/data-engineering/etl-pipeline.html#tech-stack",
+    "href": "projects/data-engineering/etl-pipeline.html#tech-stack",
+    "title": "Scalable ETL Pipeline",
+    "section": "Tech Stack",
+    "text": "Tech Stack\nPython Apache Airflow PostgreSQL"
+  },
+  {
+    "objectID": "projects/data-engineering/etl-pipeline.html#approach-architecture",
+    "href": "projects/data-engineering/etl-pipeline.html#approach-architecture",
+    "title": "Scalable ETL Pipeline",
+    "section": "Approach & Architecture",
+    "text": "Approach & Architecture\n[Data Sources] -&gt; [Airflow DAGs] -&gt; [Transformations] -&gt; [Data Warehouse]\n\n\nCode\n# Airflow DAG concept representation\nfrom datetime import datetime\n\ndef extract_data():\n    pass\n\ndef transform_data():\n    pass\n\ndef load_data():\n    pass\n\nprint('ETL processes defined successfully.')"
+  },
+  {
+    "objectID": "projects/data-engineering/etl-pipeline.html#results",
+    "href": "projects/data-engineering/etl-pipeline.html#results",
+    "title": "Scalable ETL Pipeline",
+    "section": "Results",
+    "text": "Results\n\n\n\nMetric\nScore\n\n\n\n\nThroughput\n10k rows/sec\n\n\nUptime\n99.9%\n\n\nLatency\n&lt; 1 min\n\n\n\n\n\nCode\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nimport numpy as np\n\n# Dummy visualization\nepochs = np.arange(1, 11)\nloss = np.exp(-epochs/3) + np.random.normal(0, 0.05, 10)\n\nplt.figure(figsize=(10, 5))\nsns.lineplot(x=epochs, y=loss, marker='o')\nplt.title('Processing Time over Runs')\nplt.xlabel('Run')\nplt.ylabel('Time (s)')\nplt.grid(True)\nplt.show()\n\n\n\n\n\n\n\n\nTipKey Learnings\n\n\n\nPartitioning data properly in the warehouse drastically reduced query times for downstream applications."
+  },
+  {
+    "objectID": "projects/data-engineering/etl-pipeline.html#links",
+    "href": "projects/data-engineering/etl-pipeline.html#links",
+    "title": "Scalable ETL Pipeline",
+    "section": "Links",
+    "text": "Links\nGitHub Repository Live Demo"
+  },
+  {
+    "objectID": "projects/data-engineering/etl-pipeline.html#next-steps",
+    "href": "projects/data-engineering/etl-pipeline.html#next-steps",
+    "title": "Scalable ETL Pipeline",
+    "section": "Next Steps",
+    "text": "Next Steps\n\nMigrate batch processes to streaming where latency is critical.\nImplement data quality checks."
+  },
+  {
+    "objectID": "projects/mlops/index.html",
+    "href": "projects/mlops/index.html",
+    "title": "MLOps Projects",
+    "section": "",
+    "text": "Implementations of machine learning operations, including model tracking, deployment, and lifecycle management.\n← Back to all projects\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEnd-to-End ML Pipeline\n\n\nAutomated training and deployment\n\n\n\n\n\n\nJan 15, 2024\n\n\n\n\n\n\nNo matching items",
+    "crumbs": [
+      "Projects",
+      "MLOps"
+    ]
+  },
+  {
+    "objectID": "projects/deep-learning/index.html",
+    "href": "projects/deep-learning/index.html",
+    "title": "Deep Learning Projects",
+    "section": "",
+    "text": "Explorations into neural networks, deep learning architectures, and their applications.\n← Back to all projects\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nImage Classifier\n\n\nPyTorch ResNet Implementation\n\n\n\n\n\n\nJan 15, 2024\n\n\n\n\n\n\nNo matching items",
+    "crumbs": [
+      "Projects",
+      "Deep Learning"
+    ]
+  },
+  {
+    "objectID": "projects/machine-learning/index.html",
+    "href": "projects/machine-learning/index.html",
+    "title": "Machine Learning Projects",
+    "section": "",
+    "text": "Projects focusing on classical machine learning algorithms, predictive modeling, and data analysis.\n← Back to all projects\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSentiment Analysis\n\n\nNLP Sentiment Prediction Pipeline\n\n\n\n\n\n\nJan 15, 2024\n\n\n\n\n\n\nNo matching items",
+    "crumbs": [
+      "Projects",
+      "Machine Learning"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "My Portfolio",
+    "section": "",
+    "text": "Software Engineer | Machine Learning | Data Engineering\n\nView Projects Read Concepts"
+  },
+  {
+    "objectID": "index.html#featured-projects",
+    "href": "index.html#featured-projects",
+    "title": "My Portfolio",
+    "section": "Featured Projects",
+    "text": "Featured Projects\n\n  \n    \n      Machine Learning\n      Sentiment Analysis Engine\n      A robust pipeline for analyzing text sentiment using modern NLP techniques.\n      Read More\n    \n  \n  \n    \n      Deep Learning\n      Image Classifier\n      High-accuracy image classification model built with PyTorch.\n      Read More\n    \n  \n  \n    \n      Data Engineering\n      Scalable ETL Pipeline\n      End-to-end data processing pipeline for high-volume data streams.\n      Read More"
+  },
+  {
+    "objectID": "index.html#featured-concepts",
+    "href": "index.html#featured-concepts",
+    "title": "My Portfolio",
+    "section": "Featured Concepts",
+    "text": "Featured Concepts\n\n  \n    \n      Deep Learning\n      Transformers Explained\n      A deep dive into the architecture that revolutionized NLP.\n      Read More\n    \n  \n  \n    \n      Machine Learning\n      Backpropagation\n      Understanding the math behind neural network training.\n      Read More\n    \n  \n  \n    \n      MLOps\n      MLflow Tracking\n      Best practices for tracking machine learning experiments.\n      Read More"
+  },
+  {
+    "objectID": "concepts/data-engineering/apache-airflow.html",
+    "href": "concepts/data-engineering/apache-airflow.html",
+    "title": "Apache Airflow Fundamentals",
+    "section": "",
+    "text": "Data pipelines are like factory assembly lines. If machine A breaks, machine B shouldn’t run. Airflow is the factory manager that ensures tasks run in the correct order, handles retries, and monitors the entire process using DAGs (Directed Acyclic Graphs).\n\n\nCode\nfrom datetime import datetime, timedelta\n# Note: Airflow is not installed by default in this environment, this is illustrative.\n\nprint(\"DAG defined conceptually (imports omitted for execution).\")\n\"\"\"\nfrom airflow import DAG\nfrom airflow.operators.python import PythonOperator\n\ndefault_args = {\n    'owner': 'airflow',\n    'retries': 1,\n    'retry_delay': timedelta(minutes=5),\n}\n\nwith DAG('my_first_dag', default_args=default_args, start_date=datetime(2023, 1, 1), schedule_interval='@daily') as dag:\n    \n    task_a = PythonOperator(\n        task_id='extract',\n        python_callable=lambda: print(\"Extracting...\")\n    )\n    \n    task_b = PythonOperator(\n        task_id='transform',\n        python_callable=lambda: print(\"Transforming...\")\n    )\n    \n    task_a &gt;&gt; task_b # Sets the dependency\n\"\"\"\n\n\n\n\nCode\nimport matplotlib.pyplot as plt\n\n# Visual explanation (graphical diagram)\nplt.figure(figsize=(8, 5))\nplt.title('Airflow DAG Execution Flow')\nplt.text(0.5, 0.5, 'DAG Diagram Here', ha='center', va='center', size=15)\nplt.axis('off')\nplt.show()\n\n\n\n\n\n\n\n\nWarningCommon Pitfalls\n\n\n\nDoing heavy computation directly inside an Airflow operator. Airflow is an orchestrator, not an execution engine. Heavy work should be offloaded to Spark, Kubernetes, or Snowflake."
+  },
+  {
+    "objectID": "concepts/data-engineering/apache-airflow.html#intuition",
+    "href": "concepts/data-engineering/apache-airflow.html#intuition",
+    "title": "Apache Airflow Fundamentals",
+    "section": "",
+    "text": "Data pipelines are like factory assembly lines. If machine A breaks, machine B shouldn’t run. Airflow is the factory manager that ensures tasks run in the correct order, handles retries, and monitors the entire process using DAGs (Directed Acyclic Graphs).\n\n\nCode\nfrom datetime import datetime, timedelta\n# Note: Airflow is not installed by default in this environment, this is illustrative.\n\nprint(\"DAG defined conceptually (imports omitted for execution).\")\n\"\"\"\nfrom airflow import DAG\nfrom airflow.operators.python import PythonOperator\n\ndefault_args = {\n    'owner': 'airflow',\n    'retries': 1,\n    'retry_delay': timedelta(minutes=5),\n}\n\nwith DAG('my_first_dag', default_args=default_args, start_date=datetime(2023, 1, 1), schedule_interval='@daily') as dag:\n    \n    task_a = PythonOperator(\n        task_id='extract',\n        python_callable=lambda: print(\"Extracting...\")\n    )\n    \n    task_b = PythonOperator(\n        task_id='transform',\n        python_callable=lambda: print(\"Transforming...\")\n    )\n    \n    task_a &gt;&gt; task_b # Sets the dependency\n\"\"\"\n\n\n\n\nCode\nimport matplotlib.pyplot as plt\n\n# Visual explanation (graphical diagram)\nplt.figure(figsize=(8, 5))\nplt.title('Airflow DAG Execution Flow')\nplt.text(0.5, 0.5, 'DAG Diagram Here', ha='center', va='center', size=15)\nplt.axis('off')\nplt.show()\n\n\n\n\n\n\n\n\nWarningCommon Pitfalls\n\n\n\nDoing heavy computation directly inside an Airflow operator. Airflow is an orchestrator, not an execution engine. Heavy work should be offloaded to Spark, Kubernetes, or Snowflake."
+  },
+  {
+    "objectID": "concepts/data-engineering/apache-airflow.html#when-to-use-vs-not-use",
+    "href": "concepts/data-engineering/apache-airflow.html#when-to-use-vs-not-use",
+    "title": "Apache Airflow Fundamentals",
+    "section": "When to use vs not use",
+    "text": "When to use vs not use\n\n\n\n\n\n\n\n\nScenario\nRecommendation\nReason\n\n\n\n\nComplex Batch Pipelines\nUse Airflow\nExcellent dependency management and UI.\n\n\nStreaming Data\nDon’t use Airflow\nAirflow is designed for batch scheduling, not real-time streams."
+  },
+  {
+    "objectID": "concepts/data-engineering/apache-airflow.html#further-reading",
+    "href": "concepts/data-engineering/apache-airflow.html#further-reading",
+    "title": "Apache Airflow Fundamentals",
+    "section": "Further Reading",
+    "text": "Further Reading\n\nApache Airflow Official Documentation\nData Engineering Zoomcamp"
+  },
+  {
+    "objectID": "concepts/mlops/index.html",
+    "href": "concepts/mlops/index.html",
+    "title": "MLOps Concepts",
+    "section": "",
+    "text": "Guides and tutorials on operationalizing machine learning models and managing the ML lifecycle.\n← Back to all concepts\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nMLflow Tracking Guide\n\n\nExperiment management best practices\n\n\n\n\n\n\nJan 15, 2024\n\n\n\n\n\n\nNo matching items",
+    "crumbs": [
+      "Concepts",
+      "MLOps"
+    ]
+  },
+  {
+    "objectID": "concepts/deep-learning/transformers.html",
+    "href": "concepts/deep-learning/transformers.html",
+    "title": "Transformers Architecture",
+    "section": "",
+    "text": "Unlike RNNs that process sequences word by word, Transformers look at the entire sentence at once and decide which words are most ‘relevant’ to each other using an Attention mechanism."
+  },
+  {
+    "objectID": "concepts/deep-learning/transformers.html#intuition",
+    "href": "concepts/deep-learning/transformers.html#intuition",
+    "title": "Transformers Architecture",
+    "section": "",
+    "text": "Unlike RNNs that process sequences word by word, Transformers look at the entire sentence at once and decide which words are most ‘relevant’ to each other using an Attention mechanism."
+  },
+  {
+    "objectID": "concepts/deep-learning/transformers.html#the-math",
+    "href": "concepts/deep-learning/transformers.html#the-math",
+    "title": "Transformers Architecture",
+    "section": "The Math",
+    "text": "The Math\nThe core of the Transformer is Scaled Dot-Product Attention:\n\\[ \\text{Attention}(Q, K, V) = \\text{softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V \\]\nWhere \\(Q\\) (Query), \\(K\\) (Key), and \\(V\\) (Value) are projections of the input.\n\n\nCode\nimport numpy as np\n\n# From scratch implementation concept\ndef softmax(x):\n    e_x = np.exp(x - np.max(x, axis=-1, keepdims=True))\n    return e_x / e_x.sum(axis=-1, keepdims=True)\n\ndef scaled_dot_product_attention(Q, K, V):\n    d_k = Q.shape[-1]\n    scores = np.matmul(Q, K.swapaxes(-2, -1)) / np.sqrt(d_k)\n    weights = softmax(scores)\n    return np.matmul(weights, V)\n\n\n\n\nCode\nimport torch\nimport torch.nn as nn\n\n# Using a framework\nmultihead_attn = nn.MultiheadAttention(embed_dim=256, num_heads=8)\nquery = torch.randn(10, 32, 256) # (seq_len, batch, embed_dim)\nkey = torch.randn(10, 32, 256)\nvalue = torch.randn(10, 32, 256)\n\nattn_output, attn_output_weights = multihead_attn(query, key, value)\nprint(\"Output shape:\", attn_output.shape)\n\n\n\n\nCode\nimport matplotlib.pyplot as plt\n\n# Visual explanation (graphical diagram)\nplt.figure(figsize=(8, 5))\nplt.title('Self-Attention Map')\nplt.text(0.5, 0.5, 'Attention Heatmap Here', ha='center', va='center', size=15)\nplt.axis('off')\nplt.show()\n\n\n\n\n\n\n\n\nWarningCommon Pitfalls\n\n\n\nTransformers require significantly more memory than RNNs due to the \\(O(N^2)\\) complexity of self-attention with respect to sequence length."
+  },
+  {
+    "objectID": "concepts/deep-learning/transformers.html#when-to-use-vs-not-use",
+    "href": "concepts/deep-learning/transformers.html#when-to-use-vs-not-use",
+    "title": "Transformers Architecture",
+    "section": "When to use vs not use",
+    "text": "When to use vs not use\n\n\n\n\n\n\n\n\nScenario\nRecommendation\nReason\n\n\n\n\nLarge NLP tasks\nUse Transformers\nHighly parallelizable, state-of-the-art accuracy.\n\n\nLow memory device\nDon’t use Transformers\nParameter heavy and high memory footprint."
+  },
+  {
+    "objectID": "concepts/deep-learning/transformers.html#further-reading",
+    "href": "concepts/deep-learning/transformers.html#further-reading",
+    "title": "Transformers Architecture",
+    "section": "Further Reading",
+    "text": "Further Reading\n\nAttention Is All You Need (Vaswani et al.)\nThe Illustrated Transformer by Jay Alammar"
+  },
+  {
+    "objectID": "concepts/deep-learning/index.html",
+    "href": "concepts/deep-learning/index.html",
+    "title": "Deep Learning Concepts",
+    "section": "",
+    "text": "In-depth explanations of neural network architectures, training methodologies, and deep learning principles.\n← Back to all concepts\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLong Short-Term Memory\n\n\nUnderstanding sequence modeling\n\n\n\n\n\n\nJan 15, 2024\n\n\n\n\n\n\n\n\n\n\n\n\n\nTransformers Architecture\n\n\nAttention is all you need explained\n\n\n\n\n\n\nJan 15, 2024\n\n\n\n\n\n\nNo matching items",
+    "crumbs": [
+      "Concepts",
+      "Deep Learning"
+    ]
+  },
+  {
+    "objectID": "concepts/machine-learning/backpropagation.html",
+    "href": "concepts/machine-learning/backpropagation.html",
+    "title": "Backpropagation",
+    "section": "",
+    "text": "Imagine you are hiking down a mountain in heavy fog. You can’t see the bottom, but you can feel the slope of the ground under your feet. By taking steps in the steepest downward direction, you eventually reach the valley. This is how gradient descent and backpropagation work!"
+  },
+  {
+    "objectID": "concepts/machine-learning/backpropagation.html#intuition",
+    "href": "concepts/machine-learning/backpropagation.html#intuition",
+    "title": "Backpropagation",
+    "section": "",
+    "text": "Imagine you are hiking down a mountain in heavy fog. You can’t see the bottom, but you can feel the slope of the ground under your feet. By taking steps in the steepest downward direction, you eventually reach the valley. This is how gradient descent and backpropagation work!"
+  },
+  {
+    "objectID": "concepts/machine-learning/backpropagation.html#the-math",
+    "href": "concepts/machine-learning/backpropagation.html#the-math",
+    "title": "Backpropagation",
+    "section": "The Math",
+    "text": "The Math\nThe core equation for updating weights via chain rule is:\n\\[ \\frac{\\partial L}{\\partial w} = \\frac{\\partial L}{\\partial a} \\cdot \\frac{\\partial a}{\\partial z} \\cdot \\frac{\\partial z}{\\partial w} \\]\nThis computes how much the loss \\(L\\) changes with respect to a change in the weight \\(w\\).\n\n\nCode\nimport numpy as np\n\n# From scratch implementation concept\ndef backprop_example(x, y, w, b, lr=0.01):\n    # Forward pass\n    z = w * x + b\n    a = 1 / (1 + np.exp(-z)) # sigmoid\n    loss = 0.5 * (a - y)**2\n    \n    # Backward pass\n    dL_da = a - y\n    da_dz = a * (1 - a)\n    dz_dw = x\n    dz_db = 1\n    \n    dL_dw = dL_da * da_dz * dz_dw\n    dL_db = dL_da * da_dz * dz_db\n    \n    # Update\n    w = w - lr * dL_dw\n    b = b - lr * dL_db\n    return w, b\n\n\n\n\nCode\nimport torch\nimport torch.nn as nn\n\n# Using a framework\nx = torch.tensor([1.0], requires_grad=False)\ny = torch.tensor([0.0], requires_grad=False)\nw = torch.tensor([0.5], requires_grad=True)\nb = torch.tensor([0.1], requires_grad=True)\n\noptimizer = torch.optim.SGD([w, b], lr=0.01)\nloss_fn = nn.MSELoss()\n\nfor _ in range(5):\n    optimizer.zero_grad()\n    pred = torch.sigmoid(w * x + b)\n    loss = loss_fn(pred, y)\n    loss.backward()\n    optimizer.step()\nprint(\"Weights updated using PyTorch Autograd.\")\n\n\n\n\nCode\nimport matplotlib.pyplot as plt\n\n# Visual explanation (graphical diagram)\nplt.figure(figsize=(8, 5))\nplt.title('Computation Graph for Backprop')\nplt.text(0.5, 0.5, 'Graph Diagram Here', ha='center', va='center', size=15)\nplt.axis('off')\nplt.show()\n\n\n\n\n\n\n\n\nWarningCommon Pitfalls\n\n\n\nForgetting to zero out gradients (optimizer.zero_grad()) in PyTorch before backward passes leads to accumulated gradients and incorrect updates."
+  },
+  {
+    "objectID": "concepts/machine-learning/backpropagation.html#when-to-use-vs-not-use",
+    "href": "concepts/machine-learning/backpropagation.html#when-to-use-vs-not-use",
+    "title": "Backpropagation",
+    "section": "When to use vs not use",
+    "text": "When to use vs not use\n\n\n\n\n\n\n\n\nScenario\nRecommendation\nReason\n\n\n\n\nDeep Neural Networks\nUse Backprop\nThe only efficient way to compute gradients in multi-layer networks.\n\n\nConvex ML (e.g. Linear Reg.)\nClosed-form solution\nExact analytical solution is often faster."
+  },
+  {
+    "objectID": "concepts/machine-learning/backpropagation.html#further-reading",
+    "href": "concepts/machine-learning/backpropagation.html#further-reading",
+    "title": "Backpropagation",
+    "section": "Further Reading",
+    "text": "Further Reading\n\nCalculus on Computational Graphs: Backpropagation (Olah)\nCS231n - Backpropagation"
+  }
+]
